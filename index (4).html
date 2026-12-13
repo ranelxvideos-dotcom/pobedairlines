@@ -1,0 +1,1914 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Авиакомпания «Победа» — Виртуальные авиалинии Roblox</title>
+    <style>
+        :root {
+            --pobeda-blue: #0077c8;
+            --pobeda-dark: #004b87;
+            --pobeda-cyan: #00b5e2;
+            --pobeda-accent: #ff6b00;
+            --bg-light: #f4f7fa;
+            --text-main: #1a2530;
+            --text-muted: #5c6c7c;
+            --white: #ffffff;
+            --shadow: 0 8px 24px rgba(0, 75, 135, 0.1);
+            --danger: #d93025;
+            --success: #188038;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.5;
+        }
+
+        /* Header */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 14px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--pobeda-blue);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-dots {
+            display: flex;
+            gap: 5px;
+            align-items: center;
+        }
+
+        .dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+        }
+
+        .dot-1 { background: #0077c8; }
+        .dot-2 { background: #00a3e0; }
+        .dot-3 { background: #6ad1e3; }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--pobeda-blue);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: var(--pobeda-blue);
+            color: var(--white);
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-size: 13px;
+        }
+
+        .nav-btn:hover {
+            background: var(--pobeda-dark);
+        }
+
+        .profile-btn {
+            background: #e6f3fc;
+            color: var(--pobeda-dark);
+            border: 1.5px solid #b5daf5;
+            padding: 9px 14px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.2s;
+        }
+
+        .profile-btn:hover {
+            background: #d2ebfc;
+        }
+
+        .admin-trigger-btn {
+            background: #eef4fa;
+            color: var(--pobeda-dark);
+            border: 1.5px solid #c6dcf0;
+            padding: 9px 14px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.2s;
+        }
+
+        .admin-trigger-btn:hover {
+            background: #dceaf7;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #004b87 0%, #0077c8 60%, #00a3e0 100%);
+            color: var(--white);
+            padding: 58px 24px 90px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            right: -80px;
+            bottom: -120px;
+            width: 380px;
+            height: 380px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .hero h1 {
+            font-size: 40px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            font-size: 17px;
+            opacity: 0.92;
+            max-width: 660px;
+            margin: 0 auto;
+        }
+
+        /* Search Widget */
+        .search-wrapper {
+            max-width: 1140px;
+            margin: -48px auto 48px;
+            padding: 0 24px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .search-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+        }
+
+        .search-header-label {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--pobeda-blue);
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .search-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 14px;
+            align-items: end;
+        }
+
+        .field label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+
+        .field input, .field select, .field textarea {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid #d5dfe9;
+            border-radius: 10px;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.2s;
+            background: var(--white);
+        }
+
+        .field input:focus, .field select:focus, .field textarea:focus {
+            border-color: var(--pobeda-blue);
+        }
+
+        .btn-search {
+            background: var(--pobeda-accent);
+            color: var(--white);
+            border: none;
+            padding: 13px 24px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.15s, background 0.2s;
+            width: 100%;
+        }
+
+        .btn-search:hover {
+            background: #e55e00;
+            transform: translateY(-1px);
+        }
+
+        /* Results Box */
+        #flight-results {
+            margin-top: 20px;
+            display: none;
+            border-top: 1px solid #e6ecf2;
+            padding-top: 18px;
+        }
+
+        .empty-state {
+            background: #f8fbfe;
+            border: 1.5px dashed #bfd8ee;
+            border-radius: 12px;
+            padding: 22px;
+            text-align: center;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .flight-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f8fbfe;
+            border: 1px solid #dce9f5;
+            padding: 16px 20px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .flight-route {
+            font-weight: 800;
+            font-size: 17px;
+            color: var(--pobeda-dark);
+        }
+
+        .flight-meta {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 3px;
+        }
+
+        .flight-price {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--pobeda-blue);
+        }
+
+        /* Main Sections */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto 64px;
+            padding: 0 24px;
+        }
+
+        .section-block {
+            margin-bottom: 56px;
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 22px;
+            color: var(--text-main);
+        }
+
+        /* Destinations Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .dest-card {
+            background: var(--white);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s;
+        }
+
+        .dest-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .dest-banner {
+            height: 125px;
+            background: linear-gradient(120deg, #0077c8, #00b5e2);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 16px;
+            color: var(--white);
+        }
+
+        .dest-card:nth-child(even) .dest-banner {
+            background: linear-gradient(120deg, #004b87, #0077c8);
+        }
+
+        .dest-code {
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            background: rgba(255,255,255,0.2);
+            display: inline-block;
+            width: fit-content;
+            padding: 2px 8px;
+            border-radius: 6px;
+            margin-bottom: 6px;
+        }
+
+        .dest-name {
+            font-weight: 800;
+            font-size: 22px;
+        }
+
+        .dest-body {
+            padding: 18px;
+        }
+
+        .dest-info {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 14px;
+        }
+
+        .dest-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-outline {
+            border: 1.5px solid var(--pobeda-blue);
+            color: var(--pobeda-blue);
+            background: transparent;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-outline:hover {
+            background: var(--pobeda-blue);
+            color: var(--white);
+        }
+
+        /* Fleet */
+        .fleet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 22px;
+        }
+
+        .fleet-card {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .fleet-photo-wrap {
+            width: 100%;
+            height: 210px;
+            background: linear-gradient(135deg, #e3f1fc, #cfe6f9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .fleet-photo-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .fleet-placeholder {
+            text-align: center;
+            color: var(--pobeda-dark);
+            padding: 20px;
+        }
+
+        .fleet-placeholder svg {
+            width: 56px;
+            height: 56px;
+            fill: var(--pobeda-blue);
+            margin-bottom: 8px;
+        }
+
+        .fleet-card-body {
+            padding: 22px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .fleet-badge {
+            display: inline-block;
+            width: fit-content;
+            background: #e6f3fc;
+            color: var(--pobeda-blue);
+            font-weight: 700;
+            font-size: 12px;
+            padding: 4px 11px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+        }
+
+        .fleet-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: auto;
+            padding-top: 16px;
+        }
+
+        .stat {
+            background: var(--bg-light);
+            padding: 10px 8px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 16px;
+            color: var(--pobeda-blue);
+        }
+
+        .stat span {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        /* Rules Section */
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+        }
+
+        .rule-card {
+            background: var(--white);
+            border-radius: 14px;
+            padding: 22px;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--pobeda-blue);
+        }
+
+        .rule-card h3 {
+            font-size: 18px;
+            color: var(--pobeda-dark);
+            margin-bottom: 8px;
+        }
+
+        .rule-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* News Section */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 22px;
+        }
+
+        .news-card {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .news-img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            background: #e6f3fc;
+        }
+
+        .news-body {
+            padding: 20px;
+        }
+
+        .news-tag {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            background: #e6f3fc;
+            color: var(--pobeda-blue);
+        }
+
+        .news-tag.emergency {
+            background: #fce8e6;
+            color: var(--danger);
+        }
+
+        .news-date {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-left: 8px;
+        }
+
+        .news-body h3 {
+            font-size: 19px;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        .news-body p {
+            font-size: 14px;
+            color: var(--text-muted);
+            white-space: pre-line;
+        }
+
+        /* Pilot Recruitment Form */
+        .recruitment-card {
+            background: var(--white);
+            border-radius: 18px;
+            padding: 28px;
+            box-shadow: var(--shadow);
+        }
+
+        .recruitment-banner {
+            background: #e6f3fc;
+            border-left: 4px solid var(--pobeda-blue);
+            padding: 14px 18px;
+            border-radius: 10px;
+            margin-bottom: 22px;
+            font-size: 14px;
+            color: var(--pobeda-dark);
+        }
+
+        .form-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .checkbox-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin: 18px 0;
+            font-size: 14px;
+            color: var(--text-main);
+            cursor: pointer;
+        }
+
+        .checkbox-row input {
+            width: 18px;
+            height: 18px;
+            margin-top: 2px;
+            accent-color: var(--pobeda-blue);
+            cursor: pointer;
+        }
+
+        /* Player Profile Section */
+        #player-profile-section {
+            display: none;
+            background: var(--white);
+            border: 2px solid var(--pobeda-cyan);
+            border-radius: 18px;
+            padding: 28px;
+            margin: 32px auto;
+            max-width: 1152px;
+            box-shadow: var(--shadow);
+        }
+
+        .history-item {
+            background: #f8fbfe;
+            border: 1px solid #dce9f5;
+            border-radius: 12px;
+            padding: 14px 18px;
+            margin-top: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        /* Admin Panel */
+        #admin-panel {
+            display: none;
+            background: #ffffff;
+            border: 2px solid var(--pobeda-blue);
+            border-radius: 18px;
+            padding: 28px;
+            margin: 32px auto;
+            max-width: 1152px;
+            box-shadow: 0 14px 40px rgba(0, 75, 135, 0.18);
+        }
+
+        .admin-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e6ecf2;
+            padding-bottom: 14px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .admin-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
+        .admin-tab {
+            background: #eef4fa;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 9px;
+            font-weight: 700;
+            color: var(--text-main);
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .admin-tab.active {
+            background: var(--pobeda-blue);
+            color: var(--white);
+        }
+
+        .admin-section {
+            display: none;
+        }
+
+        .admin-section.active {
+            display: block;
+        }
+
+        .admin-form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .admin-list-item {
+            background: #f8fbfe;
+            border: 1px solid #dce9f5;
+            padding: 14px 16px;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+
+        .admin-item-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .reg-sublist {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px dashed #c9dced;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .app-card-box {
+            background: #f8fbfe;
+            border: 1px solid #dce9f5;
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 12px;
+        }
+
+        .app-meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 8px;
+            font-size: 13px;
+            margin: 10px 0;
+        }
+
+        .btn-danger {
+            background: #fce8e6;
+            color: var(--danger);
+            border: 1px solid #f6aea9;
+            padding: 6px 12px;
+            border-radius: 7px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .btn-danger:hover {
+            background: var(--danger);
+            color: var(--white);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.55);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: var(--white);
+            max-width: 460px;
+            width: 100%;
+            border-radius: 16px;
+            padding: 28px;
+            text-align: center;
+        }
+
+        footer {
+            background: #0f2537;
+            color: #b7c6d4;
+            padding: 40px 24px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        footer strong {
+            color: var(--white);
+        }
+
+        @media (max-width: 820px) {
+            nav ul { display: none; }
+            .hero h1 { font-size: 28px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="nav-container">
+        <a href="#" class="logo">
+            победа
+            <span class="logo-dots">
+                <span class="dot dot-1"></span>
+                <span class="dot dot-2"></span>
+                <span class="dot dot-3"></span>
+            </span>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="#search">Рейсы</a></li>
+                <li><a href="#destinations">Аэропорты</a></li>
+                <li><a href="#fleet">Наш флот</a></li>
+                <li><a href="#rules">Правила</a></li>
+                <li><a href="#news">Новости</a></li>
+                <li><a href="#recruitment">Набор пилотов</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <button class="profile-btn" id="profile-open-btn" onclick="openPlayerProfile()">Профиль игрока</button>
+            <button class="nav-btn" onclick="openCheckIn()">Регистрация на рейс</button>
+            <button class="admin-trigger-btn" id="admin-open-btn" onclick="openAdminAuth()">Админ-панель</button>
+        </div>
+    </div>
+</header>
+
+<section class="hero">
+    <h1>Авиакомпания «Победа»</h1>
+    <p>Официальный портал виртуальных авиалиний в Roblox. Актуальное расписание рейсов, профиль пассажира, набор в лётный состав, наш флот и новости.</p>
+</section>
+
+<!-- Search Widget -->
+<div class="search-wrapper" id="search">
+    <div class="search-card">
+        <div class="search-header-label">
+            <span>Поиск запланированных рейсов</span>
+            <span id="active-flights-counter" style="font-size: 13px; color: var(--text-muted); font-weight: 600;"></span>
+        </div>
+        <div class="search-grid">
+            <div class="field">
+                <label>Откуда</label>
+                <select id="from-city"></select>
+            </div>
+            <div class="field">
+                <label>Куда</label>
+                <select id="to-city"></select>
+            </div>
+            <div class="field">
+                <label>Дата вылета</label>
+                <input type="date" id="flight-date">
+            </div>
+            <div class="field">
+                <label>Пассажиры</label>
+                <select id="passengers">
+                    <option value="1">1 пассажир</option>
+                    <option value="2">2 пассажира</option>
+                    <option value="3">3 пассажира</option>
+                    <option value="4">4 пассажира</option>
+                </select>
+            </div>
+            <div class="field">
+                <button class="btn-search" onclick="searchFlights()">Найти билеты</button>
+            </div>
+        </div>
+
+        <div id="flight-results"></div>
+    </div>
+</div>
+
+<!-- Player Profile Section -->
+<div style="padding: 0 24px;">
+    <section id="player-profile-section">
+        <div class="admin-top">
+            <div>
+                <h2 style="color: var(--pobeda-dark); font-size: 22px;">Профиль игрока</h2>
+                <p style="font-size: 13px; color: var(--text-muted);">Здесь сохраняются ваши регистрации на рейсы и история полётов.</p>
+            </div>
+            <button class="btn-outline" onclick="closePlayerProfile()">Скрыть профиль</button>
+        </div>
+
+        <div class="form-grid-2" style="align-items: end;">
+            <div class="field">
+                <label>Ваш ник в Roblox</label>
+                <input type="text" id="profile-roblox-nick" placeholder="Введите ваш Roblox username">
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <button class="nav-btn" onclick="saveProfileNick()">Сохранить ник</button>
+            </div>
+        </div>
+
+        <h3 style="margin-top: 20px; margin-bottom: 8px; font-size: 17px; color: var(--pobeda-dark);">Мои рейсы (история регистраций)</h3>
+        <div id="player-flights-history"></div>
+    </section>
+</div>
+
+<!-- Admin Panel (Hidden until password verified) -->
+<div style="padding: 0 24px;">
+    <section id="admin-panel">
+        <div class="admin-top">
+            <div>
+                <h2 style="color: var(--pobeda-dark); font-size: 22px;">Панель управления авиакомпанией «Победа»</h2>
+                <p style="font-size: 13px; color: var(--text-muted);">Контроль рейсов, регистраций игроков, заявок пилотов, аэропортов, флота и новостей.</p>
+            </div>
+            <button class="btn-danger" onclick="logoutAdmin()">Выйти из панели</button>
+        </div>
+
+        <div class="admin-tabs">
+            <button class="admin-tab active" onclick="switchAdminTab('flights', this)">1. Рейсы и регистрации</button>
+            <button class="admin-tab" onclick="switchAdminTab('airports', this)">2. Аэропорты</button>
+            <button class="admin-tab" onclick="switchAdminTab('fleet', this)">3. Наш флот (фото)</button>
+            <button class="admin-tab" onclick="switchAdminTab('news', this)">4. Новости</button>
+            <button class="admin-tab" onclick="switchAdminTab('pilots', this)">5. Заявки пилотов</button>
+        </div>
+
+        <!-- Tab 1: Flights & Registrations -->
+        <div class="admin-section active" id="adm-flights">
+            <h3 style="margin-bottom: 12px;">Добавить новый рейс</h3>
+            <div class="admin-form-grid">
+                <div class="field">
+                    <label>Номер рейса</label>
+                    <input type="text" id="adm-flight-num" placeholder="Например: DP-101">
+                </div>
+                <div class="field">
+                    <label>Откуда</label>
+                    <select id="adm-flight-from"></select>
+                </div>
+                <div class="field">
+                    <label>Куда</label>
+                    <select id="adm-flight-to"></select>
+                </div>
+                <div class="field">
+                    <label>Дата вылета</label>
+                    <input type="date" id="adm-flight-date">
+                </div>
+                <div class="field">
+                    <label>Время (МСК / игровое)</label>
+                    <input type="text" id="adm-flight-time" placeholder="Например: 18:30">
+                </div>
+                <div class="field">
+                    <label>Цена билета (₽ или R$)</label>
+                    <input type="text" id="adm-flight-price" placeholder="Например: 2500 ₽">
+                </div>
+            </div>
+            <button class="nav-btn" onclick="addFlight()">+ Опубликовать рейс</button>
+
+            <h3 style="margin-top: 24px; margin-bottom: 8px;">Все рейсы и зарегистрированные игроки</h3>
+            <div id="adm-flights-list"></div>
+        </div>
+
+        <!-- Tab 2: Airports -->
+        <div class="admin-section" id="adm-airports">
+            <h3 style="margin-bottom: 12px;">Управление аэропортами</h3>
+            <div class="admin-form-grid">
+                <div class="field">
+                    <label>Название аэропорта</label>
+                    <input type="text" id="adm-airport-name" placeholder="Например: Паланга">
+                </div>
+                <div class="field">
+                    <label>Код аэропорта (IATA / ICAO)</label>
+                    <input type="text" id="adm-airport-code" placeholder="Например: PLQ" maxlength="6">
+                </div>
+                <div class="field">
+                    <label>Краткое описание</label>
+                    <input type="text" id="adm-airport-desc" placeholder="Например: Международный аэропорт в игре">
+                </div>
+            </div>
+            <button class="nav-btn" onclick="addAirport()">+ Добавить аэропорт</button>
+            <div id="adm-airports-list" style="margin-top: 18px;"></div>
+        </div>
+
+        <!-- Tab 3: Fleet -->
+        <div class="admin-section" id="adm-fleet">
+            <h3 style="margin-bottom: 12px;">Добавить самолёт или фото в «Наш флот»</h3>
+            <div class="admin-form-grid">
+                <div class="field">
+                    <label>Модель самолёта</label>
+                    <input type="text" id="adm-fleet-model" placeholder="Например: Boeing 737-800">
+                </div>
+                <div class="field">
+                    <label>Бортовой номер / Подзаголовок</label>
+                    <input type="text" id="adm-fleet-reg" placeholder="Например: RA-73296">
+                </div>
+                <div class="field">
+                    <label>Фото самолёта (с компьютера)</label>
+                    <input type="file" id="adm-fleet-file" accept="image/*">
+                </div>
+                <div class="field">
+                    <label>Или ссылка на картинку (URL)</label>
+                    <input type="text" id="adm-fleet-url" placeholder="https://...">
+                </div>
+            </div>
+            <div class="field" style="margin-bottom: 14px;">
+                <label>Описание борта</label>
+                <input type="text" id="adm-fleet-desc" placeholder="Современный узкофюзеляжный лайнер с фирменной ливреей «Победа».">
+            </div>
+            <button class="nav-btn" onclick="addFleetItem()">+ Добавить в флот</button>
+            <div id="adm-fleet-list" style="margin-top: 18px;"></div>
+        </div>
+
+        <!-- Tab 4: News -->
+        <div class="admin-section" id="adm-news">
+            <h3 style="margin-bottom: 12px;">Опубликовать новость</h3>
+            <div class="admin-form-grid">
+                <div class="field">
+                    <label>Заголовок новости</label>
+                    <input type="text" id="adm-news-title" placeholder="Например: Первый рейс в Палангу!">
+                </div>
+                <div class="field">
+                    <label>Категория</label>
+                    <select id="adm-news-type">
+                        <option value="info">Новость / Первый рейс</option>
+                        <option value="emergency">Важно / ЧП рейса</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Фотография (необязательно)</label>
+                    <input type="file" id="adm-news-file" accept="image/*">
+                </div>
+            </div>
+            <div class="field" style="margin-bottom: 14px;">
+                <label>Текст новости</label>
+                <textarea id="adm-news-text" rows="3" placeholder="Расскажите подробности рейса или события..."></textarea>
+            </div>
+            <button class="nav-btn" onclick="addNewsItem()">+ Опубликовать новость</button>
+            <div id="adm-news-list" style="margin-top: 18px;"></div>
+        </div>
+
+        <!-- Tab 5: Pilot Applications -->
+        <div class="admin-section" id="adm-pilots">
+            <h3 style="margin-bottom: 8px;">Поступившие заявки на набор пилотов</h3>
+            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">Здесь отображаются все анкеты, отправленные кандидатами через форму «Набор пилотов».</p>
+            <div id="adm-pilots-list"></div>
+        </div>
+    </section>
+</div>
+
+<main class="container">
+    <!-- Popular Destinations / Airports -->
+    <section id="destinations" class="section-block">
+        <h2 class="section-title">Популярные направления</h2>
+        <div class="cards-grid" id="destinations-grid"></div>
+    </section>
+
+    <!-- Fleet -->
+    <section id="fleet" class="section-block">
+        <h2 class="section-title">Наш флот</h2>
+        <div class="fleet-grid" id="fleet-grid"></div>
+    </section>
+
+    <!-- Flight Rules -->
+    <section id="rules" class="section-block">
+        <h2 class="section-title">Правила рейсов</h2>
+        <div class="rules-grid">
+            <div class="rule-card">
+                <h3>1. Уважение и адекватность</h3>
+                <p>Ведите себя культурно в аэропорту и на борту. Оскорбления пассажиров, пилотов и бортпроводников, троллинг и неадекватное поведение строго запрещены.</p>
+            </div>
+            <div class="rule-card">
+                <h3>2. Соблюдение указаний экипажа</h3>
+                <p>Выполняйте команды командира воздушного судна и бортпроводников. Во время руления, взлёта и посадки оставайтесь на своих местах.</p>
+            </div>
+            <div class="rule-card">
+                <h3>3. Посадка и регистрация</h3>
+                <p>Приходите в аэропорт заранее до времени вылета, указанного в расписании. Проходите к выходу на посадку только после объявления экипажа.</p>
+            </div>
+            <div class="rule-card">
+                <h3>4. Запрет на срыв рейса</h3>
+                <p>Запрещено мешать работе наземных служб, выбегать на взлётно-посадочную полосу, блокировать двери самолёта или пытаться проникнуть в кабину пилотов.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- News -->
+    <section id="news" class="section-block">
+        <h2 class="section-title">Новости авиакомпании</h2>
+        <div class="news-grid" id="news-grid"></div>
+    </section>
+
+    <!-- Pilot Recruitment -->
+    <section id="recruitment" class="section-block">
+        <h2 class="section-title">Набор пилотов</h2>
+        <div class="recruitment-card">
+            <div class="recruitment-banner">
+                <strong>Открыт набор в лётный состав авиакомпании «Победа»!</strong> Заполните анкету ниже — заявка сохранится и будет видна руководству в админ-панели.
+            </div>
+
+            <form id="pilot-form" onsubmit="submitPilotApplication(event)">
+                <div class="form-grid-2">
+                    <div class="field">
+                        <label>Roblox username *</label>
+                        <input type="text" id="pil-roblox" required placeholder="Ваш ник в Roblox">
+                    </div>
+                    <div class="field">
+                        <label>TG username *</label>
+                        <input type="text" id="pil-tg" required placeholder="@ваш_username в Telegram">
+                    </div>
+                    <div class="field">
+                        <label>Часовой пояс *</label>
+                        <input type="text" id="pil-tz" required placeholder="Например: МСК (UTC+3)">
+                    </div>
+                    <div class="field">
+                        <label>Желаемая должность *</label>
+                        <select id="pil-role" required>
+                            <option value="Второй пилот (First Officer)">Второй пилот (First Officer)</option>
+                            <option value="Командир воздушного судна (Captain)">Командир воздушного судна (Captain)</option>
+                            <option value="Пилот-стажёр (Cadet)">Пилот-стажёр (Cadet)</option>
+                            <option value="Инструктор / Экзаменатор">Инструктор / Экзаменатор</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-grid-2">
+                    <div class="field">
+                        <label>Опыт в других авиакомпаниях *</label>
+                        <textarea id="pil-exp" rows="2" required placeholder="Укажите названия авиакомпаний в Roblox или других симуляторах и ваш опыт..."></textarea>
+                    </div>
+                    <div class="field">
+                        <label>Когда ты обычно свободен? *</label>
+                        <textarea id="pil-free" rows="2" required placeholder="Например: по будням с 17:00 до 22:00 МСК, в выходные днём"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-grid-2">
+                    <div class="field">
+                        <label>Почему ты хочешь вступить в авиакомпанию «Победа»? *</label>
+                        <textarea id="pil-why" rows="2" required placeholder="Расскажите о своей мотивации и любви к авиации..."></textarea>
+                    </div>
+                    <div class="field">
+                        <label>Чем можешь быть полезен команде? *</label>
+                        <textarea id="pil-useful" rows="2" required placeholder="Дисциплина, знание процедур, помощь в организации рейсов и т.д."></textarea>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label>Дополнительная информация либо вопросы об авиакомпании</label>
+                    <textarea id="pil-extra" rows="2" placeholder="Необязательно: ваши вопросы или дополнительные детали..."></textarea>
+                </div>
+
+                <label class="checkbox-row">
+                    <input type="checkbox" id="pil-agree" required>
+                    <span><strong>Подтверждаю достоверность указанной информации и согласен на соблюдение правил авиакомпании «Победа».</strong></span>
+                </label>
+
+                <button type="submit" class="nav-btn" style="padding: 12px 24px; font-size: 15px;">Подать заявку</button>
+            </form>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p><strong>Авиакомпания «Победа»</strong> — виртуальные авиалинии в Roblox.</p>
+    <p style="margin-top: 6px; font-size: 12px;">Все рейсы, регистрации пассажиров, анкеты пилотов и новости сохраняются в системе.</p>
+</footer>
+
+<!-- Flight Registration Modal (asks Roblox nickname) -->
+<div class="modal" id="reg-modal" onclick="closeModal('reg-modal')">
+    <div class="modal-content" onclick="event.stopPropagation()">
+        <h3 style="color: var(--pobeda-dark); margin-bottom: 8px;">Регистрация на рейс</h3>
+        <p id="reg-flight-summary" style="font-size: 14px; color: var(--text-muted); margin-bottom: 14px;"></p>
+        <div class="field" style="margin-bottom: 14px; text-align: left;">
+            <label>Ваш Roblox username</label>
+            <input type="text" id="reg-roblox-input" placeholder="Введите ваш ник в Roblox" onkeydown="if(event.key==='Enter') confirmFlightRegistration()">
+        </div>
+        <p id="reg-error" style="color: var(--danger); font-size: 13px; margin-bottom: 10px; display: none;">Введите ваш ник в Roblox.</p>
+        <div style="display: flex; gap: 10px; justify-content: center;">
+            <button class="nav-btn" onclick="confirmFlightRegistration()">Подтвердить регистрацию</button>
+            <button class="btn-outline" onclick="closeModal('reg-modal')">Отмена</button>
+        </div>
+    </div>
+</div>
+
+<!-- Auth Modal -->
+<div class="modal" id="auth-modal" onclick="closeModal('auth-modal')">
+    <div class="modal-content" onclick="event.stopPropagation()">
+        <h3 style="color: var(--pobeda-dark); margin-bottom: 8px;">Вход в админ-панель</h3>
+        <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 16px;">Введите пароль администратора для управления рейсами, флотом и новостями.</p>
+        <div class="field" style="margin-bottom: 14px;">
+            <input type="password" id="admin-password-input" placeholder="Введите пароль..." onkeydown="if(event.key==='Enter') checkAdminPassword()">
+        </div>
+        <p id="auth-error" style="color: var(--danger); font-size: 13px; margin-bottom: 12px; display: none;">Неверный пароль. Попробуйте снова.</p>
+        <div style="display: flex; gap: 10px; justify-content: center;">
+            <button class="nav-btn" onclick="checkAdminPassword()">Войти</button>
+            <button class="btn-outline" onclick="closeModal('auth-modal')">Отмена</button>
+        </div>
+    </div>
+</div>
+
+<!-- Info Modal -->
+<div class="modal" id="info-modal" onclick="closeModal('info-modal')">
+    <div class="modal-content" onclick="event.stopPropagation()">
+        <h3 style="color: var(--pobeda-blue); margin-bottom: 10px;" id="modal-title">Информация «Победа»</h3>
+        <p id="modal-text" style="color: var(--text-muted); margin-bottom: 20px; white-space: pre-line;"></p>
+        <button class="nav-btn" onclick="closeModal('info-modal')">Понятно</button>
+    </div>
+</div>
+
+<script>
+    // =========================================================
+    // ПАРОЛЬ АДМИН-ПАНЕЛИ
+    // =========================================================
+    const ADMIN_PASSWORD = "MrPobedaAirline180613";
+
+    const defaultData = {
+        airports: [
+            { id: 'ap1', name: 'Паланга', code: 'PLQ', desc: 'Аэропорт Паланга (код PLQ). Прямые рейсы авиакомпании «Победа».' },
+            { id: 'ap2', name: 'Ило', code: 'ILO', desc: 'Аэропорт Ило (код ILO). Регулярные и чартерные рейсы в игре.' }
+        ],
+        flights: [],
+        fleet: [
+            {
+                id: 'fl1',
+                model: 'Boeing 737-800',
+                reg: 'Next Generation • Фирменная ливрея «Победа»',
+                desc: 'Основной среднемагистральный лайнер авиакомпании. Оснащён винглетами и комфортабельным салоном экономического класса.',
+                image: ''
+            }
+        ],
+        news: [],
+        pilotApplications: []
+    };
+
+    function loadState() {
+        try {
+            const saved = localStorage.getItem('pobeda_roblox_data_v2');
+            if (saved) {
+                const parsed = JSON.parse(saved);
+                return Object.assign(JSON.parse(JSON.stringify(defaultData)), parsed);
+            }
+        } catch (e) {}
+        return JSON.parse(JSON.stringify(defaultData));
+    }
+
+    function saveState() {
+        localStorage.setItem('pobeda_roblox_data_v2', JSON.stringify(state));
+    }
+
+    let state = loadState();
+    let isAdmin = sessionStorage.getItem('pobeda_admin_auth') === '1';
+    let currentPlayerNick = localStorage.getItem('pobeda_player_nick') || '';
+    let pendingFlightForReg = null;
+
+    const todayStr = new Date().toISOString().split('T')[0];
+    document.getElementById('flight-date').value = todayStr;
+    document.getElementById('adm-flight-date').value = todayStr;
+    document.getElementById('profile-roblox-nick').value = currentPlayerNick;
+
+    function updateProfileButtonLabel() {
+        const btn = document.getElementById('profile-open-btn');
+        btn.textContent = currentPlayerNick ? `Профиль: ${currentPlayerNick}` : 'Профиль игрока';
+    }
+
+    function renderAll() {
+        updateProfileButtonLabel();
+        renderAirportSelects();
+        renderDestinations();
+        renderFleet();
+        renderNews();
+        renderAdminLists();
+        renderPlayerProfile();
+        updateFlightsCounter();
+        if (isAdmin) {
+            document.getElementById('admin-panel').style.display = 'block';
+            document.getElementById('admin-open-btn').textContent = 'Админ-панель (активна)';
+        }
+    }
+
+    function updateFlightsCounter() {
+        const el = document.getElementById('active-flights-counter');
+        if (state.flights.length === 0) {
+            el.textContent = 'Запланированных рейсов пока нет';
+        } else {
+            el.textContent = `Доступно рейсов в расписании: ${state.flights.length}`;
+        }
+    }
+
+    function renderAirportSelects() {
+        const selects = ['from-city', 'to-city', 'adm-flight-from', 'adm-flight-to'];
+        selects.forEach((id) => {
+            const sel = document.getElementById(id);
+            const prev = sel.value;
+            sel.innerHTML = state.airports.map(a =>
+                `<option value="${escapeAttr(a.name + ' (' + a.code + ')')}">${escapeHtml(a.name)} (${escapeHtml(a.code)})</option>`
+            ).join('');
+            if (prev && Array.from(sel.options).some(o => o.value === prev)) {
+                sel.value = prev;
+            } else if ((id === 'to-city' || id === 'adm-flight-to') && state.airports.length > 1) {
+                sel.selectedIndex = 1;
+            }
+        });
+    }
+
+    function renderDestinations() {
+        const grid = document.getElementById('destinations-grid');
+        grid.innerHTML = state.airports.map(a => `
+            <div class="dest-card">
+                <div class="dest-banner">
+                    <span class="dest-code">КОД: ${escapeHtml(a.code)}</span>
+                    <div class="dest-name">${escapeHtml(a.name)}</div>
+                </div>
+                <div class="dest-body">
+                    <div class="dest-info">${escapeHtml(a.desc || 'Доступное направление в маршрутной сети «Победа».')}</div>
+                    <div class="dest-footer">
+                        <span style="font-size:13px; font-weight:700; color:var(--pobeda-blue);">Аэропорт ${escapeHtml(a.code)}</span>
+                        <button class="btn-outline" onclick="selectDestination('${escapeAttr(a.name + ' (' + a.code + ')')}')">Выбрать</button>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function selectDestination(airportFull) {
+        const fromSel = document.getElementById('from-city');
+        const toSel = document.getElementById('to-city');
+        toSel.value = airportFull;
+        if (fromSel.value === airportFull && state.airports.length > 1) {
+            const other = state.airports.find(a => `${a.name} (${a.code})` !== airportFull);
+            if (other) fromSel.value = `${other.name} (${other.code})`;
+        }
+        document.getElementById('search').scrollIntoView({ behavior: 'smooth' });
+        searchFlights();
+    }
+
+    function searchFlights() {
+        const from = document.getElementById('from-city').value;
+        const to = document.getElementById('to-city').value;
+        const date = document.getElementById('flight-date').value;
+        const pax = parseInt(document.getElementById('passengers').value, 10) || 1;
+        const results = document.getElementById('flight-results');
+
+        results.style.display = 'block';
+
+        if (from === to) {
+            results.innerHTML = '<div class="empty-state" style="color:#d93025;">Аэропорты вылета и прилёта должны различаться.</div>';
+            return;
+        }
+
+        if (state.flights.length === 0) {
+            results.innerHTML = '<div class="empty-state">Рейсов пока не запланировано. Следите за расписанием или новостями авиакомпании!</div>';
+            return;
+        }
+
+        const matched = state.flights.filter(f => {
+            const routeMatch = f.from === from && f.to === to;
+            const dateMatch = !date || f.date === date;
+            return routeMatch && dateMatch;
+        });
+
+        if (matched.length === 0) {
+            results.innerHTML = '<div class="empty-state">По выбранному направлению и дате рейсов не найдено.</div>';
+            return;
+        }
+
+        results.innerHTML = `<div style="font-weight:700; margin-bottom:12px;">Найденные рейсы (${matched.length}):</div>` +
+            matched.map(f => {
+                const regCount = (f.registrations || []).length;
+                return `
+                <div class="flight-item">
+                    <div>
+                        <div class="flight-route">${escapeHtml(f.from)} → ${escapeHtml(f.to)}</div>
+                        <div class="flight-meta">Рейс ${escapeHtml(f.num)} • Дата: ${escapeHtml(f.date)} • Время: ${escapeHtml(f.time)} • Зарегистрировано: ${regCount}</div>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:14px;">
+                        <span class="flight-price">${escapeHtml(f.price || 'Бесплатно')}</span>
+                        <button class="nav-btn" onclick="openFlightRegistration('${escapeAttr(f.id)}', ${pax})">Зарегистрироваться</button>
+                    </div>
+                </div>
+            `}).join('');
+    }
+
+    function openFlightRegistration(flightId, pax) {
+        const flight = state.flights.find(f => f.id === flightId);
+        if (!flight) return;
+        pendingFlightForReg = { flightId, pax };
+        document.getElementById('reg-flight-summary').textContent =
+            `Рейс ${flight.num}: ${flight.from} → ${flight.to} (${flight.date}, ${flight.time}). Пассажиров: ${pax}.`;
+        document.getElementById('reg-roblox-input').value = currentPlayerNick;
+        document.getElementById('reg-error').style.display = 'none';
+        document.getElementById('reg-modal').style.display = 'flex';
+        setTimeout(() => document.getElementById('reg-roblox-input').focus(), 100);
+    }
+
+    function confirmFlightRegistration() {
+        const nick = document.getElementById('reg-roblox-input').value.trim();
+        if (!nick) {
+            document.getElementById('reg-error').style.display = 'block';
+            return;
+        }
+        if (!pendingFlightForReg) return;
+
+        const flight = state.flights.find(f => f.id === pendingFlightForReg.flightId);
+        if (!flight) return;
+
+        currentPlayerNick = nick;
+        localStorage.setItem('pobeda_player_nick', currentPlayerNick);
+
+        if (!Array.isArray(flight.registrations)) {
+            flight.registrations = [];
+        }
+
+        const now = new Date();
+        const regTimeStr = now.toLocaleString('ru-RU');
+
+        flight.registrations.push({
+            id: 'reg_' + Date.now(),
+            robloxNick: nick,
+            passengers: pendingFlightForReg.pax,
+            registeredAt: regTimeStr
+        });
+
+        saveState();
+        closeModal('reg-modal');
+        pendingFlightForReg = null;
+        renderAll();
+        searchFlights();
+
+        openModal(
+            'Регистрация подтверждена',
+            `Игрок: ${nick}
+Рейс: ${flight.num} (${flight.from} → ${flight.to})
+Дата и время рейса: ${flight.date} в ${flight.time}
+Время регистрации: ${regTimeStr}
+
+Этот рейс сохранён в вашем профиле игрока.`
+        );
+    }
+
+    function openPlayerProfile() {
+        const sec = document.getElementById('player-profile-section');
+        sec.style.display = 'block';
+        renderPlayerProfile();
+        sec.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function closePlayerProfile() {
+        document.getElementById('player-profile-section').style.display = 'none';
+    }
+
+    function saveProfileNick() {
+        const val = document.getElementById('profile-roblox-nick').value.trim();
+        currentPlayerNick = val;
+        localStorage.setItem('pobeda_player_nick', currentPlayerNick);
+        renderAll();
+    }
+
+    function renderPlayerProfile() {
+        const container = document.getElementById('player-flights-history');
+        if (!currentPlayerNick) {
+            container.innerHTML = '<div class="empty-state">Укажите ваш ник в Roblox выше и сохраните профиль, чтобы увидеть ваши рейсы.</div>';
+            return;
+        }
+
+        const myRecords = [];
+        state.flights.forEach(f => {
+            (f.registrations || []).forEach(r => {
+                if (r.robloxNick.toLowerCase() === currentPlayerNick.toLowerCase()) {
+                    myRecords.push({
+                        flightNum: f.num,
+                        from: f.from,
+                        to: f.to,
+                        flightDate: f.date,
+                        flightTime: f.time,
+                        registeredAt: r.registeredAt,
+                        passengers: r.passengers
+                    });
+                }
+            });
+        });
+
+        if (myRecords.length === 0) {
+            container.innerHTML = `<div class="empty-state">Для ника <strong>${escapeHtml(currentPlayerNick)}</strong> пока нет сохранённых регистраций на рейсы.</div>`;
+            return;
+        }
+
+        container.innerHTML = myRecords.map(item => `
+            <div class="history-item">
+                <div>
+                    <div style="font-weight:800; color:var(--pobeda-dark);">Рейс ${escapeHtml(item.flightNum)}: ${escapeHtml(item.from)} → ${escapeHtml(item.to)}</div>
+                    <div style="font-size:13px; color:var(--text-muted);">Дата рейса: ${escapeHtml(item.flightDate)} в ${escapeHtml(item.flightTime)} • Пассажиров: ${item.passengers}</div>
+                </div>
+                <div style="font-size:12px; font-weight:700; color:var(--pobeda-blue);">Зарегистрирован: ${escapeHtml(item.registeredAt)}</div>
+            </div>
+        `).join('');
+    }
+
+    function openCheckIn() {
+        if (state.flights.length === 0) {
+            openModal('Регистрация на рейс', 'Рейсов пока не запланировано. Когда диспетчер добавит ближайший вылет, здесь появится информация о регистрации.');
+        } else {
+            const list = state.flights.map(f => `• Рейс ${f.num}: ${f.from} → ${f.to} (${f.date} в ${f.time})`).join('
+');
+            openModal('Открыта регистрация на рейсы', 'Ближайшие запланированные рейсы:
+
+' + list);
+        }
+    }
+
+    function renderFleet() {
+        const grid = document.getElementById('fleet-grid');
+        grid.innerHTML = state.fleet.map(item => `
+            <div class="fleet-card">
+                <div class="fleet-photo-wrap">
+                    ${item.image
+                        ? `<img src="${escapeAttr(item.image)}" alt="${escapeHtml(item.model)}">`
+                        : `<div class="fleet-placeholder">
+                            <svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+                            <div style="font-size:13px; font-weight:700;">Фото самолёта можно добавить в админ-панели</div>
+                           </div>`
+                    }
+                </div>
+                <div class="fleet-card-body">
+                    <span class="fleet-badge">${escapeHtml(item.reg || 'Флот «Победа»')}</span>
+                    <h3 style="font-size: 22px; margin-bottom: 8px;">${escapeHtml(item.model)}</h3>
+                    <p style="color: var(--text-muted); font-size: 14px;">${escapeHtml(item.desc || '')}</p>
+                    <div class="fleet-stats">
+                        <div class="stat"><strong>189</strong><span>мест в салоне</span></div>
+                        <div class="stat"><strong>853 км/ч</strong><span>скорость</span></div>
+                        <div class="stat"><strong>5 436 км</strong><span>дальность</span></div>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function renderNews() {
+        const grid = document.getElementById('news-grid');
+        if (state.news.length === 0) {
+            grid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">Новостей пока нет. Скоро здесь появятся анонсы первых рейсов и сводки полётов!</div>`;
+            return;
+        }
+        grid.innerHTML = state.news.map(n => `
+            <article class="news-card">
+                ${n.image ? `<img class="news-img" src="${escapeAttr(n.image)}" alt="${escapeHtml(n.title)}">` : ''}
+                <div class="news-body">
+                    <div>
+                        <span class="news-tag ${n.type === 'emergency' ? 'emergency' : ''}">
+                            ${n.type === 'emergency' ? 'Важно / ЧП рейса' : 'Новость авиакомпании'}
+                        </span>
+                        <span class="news-date">${escapeHtml(n.date)}</span>
+                    </div>
+                    <h3>${escapeHtml(n.title)}</h3>
+                    <p>${escapeHtml(n.text)}</p>
+                </div>
+            </article>
+        `).join('');
+    }
+
+    function submitPilotApplication(event) {
+        event.preventDefault();
+        const roblox = document.getElementById('pil-roblox').value.trim();
+        const tg = document.getElementById('pil-tg').value.trim();
+        const tz = document.getElementById('pil-tz').value.trim();
+        const role = document.getElementById('pil-role').value;
+        const exp = document.getElementById('pil-exp').value.trim();
+        const free = document.getElementById('pil-free').value.trim();
+        const why = document.getElementById('pil-why').value.trim();
+        const useful = document.getElementById('pil-useful').value.trim();
+        const extra = document.getElementById('pil-extra').value.trim();
+        const agreed = document.getElementById('pil-agree').checked;
+
+        if (!agreed) {
+            alert('Подтвердите достоверность информации и согласие с правилами авиакомпании «Победа».');
+            return;
+        }
+
+        state.pilotApplications.unshift({
+            id: 'app_' + Date.now(),
+            roblox,
+            tg,
+            tz,
+            role,
+            exp,
+            free,
+            why,
+            useful,
+            extra,
+            submittedAt: new Date().toLocaleString('ru-RU')
+        });
+
+        saveState();
+        renderAdminLists();
+        document.getElementById('pilot-form').reset();
+
+        openModal(
+            'Заявка отправлена',
+            `Спасибо, ${roblox}! Ваша заявка на должность «${role}» отправлена руководству авиакомпании «Победа».`
+        );
+    }
+
+    // ================= ADMIN FUNCTIONS =================
+    function openAdminAuth() {
+        if (isAdmin) {
+            const panel = document.getElementById('admin-panel');
+            panel.style.display = 'block';
+            panel.scrollIntoView({ behavior: 'smooth' });
+            return;
+        }
+        document.getElementById('auth-error').style.display = 'none';
+        document.getElementById('admin-password-input').value = '';
+        document.getElementById('auth-modal').style.display = 'flex';
+        setTimeout(() => document.getElementById('admin-password-input').focus(), 100);
+    }
+
+    function checkAdminPassword() {
+        const val = document.getElementById('admin-password-input').value;
+        if (val === ADMIN_PASSWORD) {
+            isAdmin = true;
+            sessionStorage.setItem('pobeda_admin_auth', '1');
+            closeModal('auth-modal');
+            renderAll();
+            document.getElementById('admin-panel').scrollIntoView({ behavior: 'smooth' });
+        } else {
+            document.getElementById('auth-error').style.display = 'block';
+        }
+    }
+
+    function logoutAdmin() {
+        isAdmin = false;
+        sessionStorage.removeItem('pobeda_admin_auth');
+        document.getElementById('admin-panel').style.display = 'none';
+        document.getElementById('admin-open-btn').textContent = 'Админ-панель';
+    }
+
+    function switchAdminTab(tabName, btn) {
+        document.querySelectorAll('.admin-tab').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('adm-' + tabName).classList.add('active');
+    }
+
+    function addFlight() {
+        const num = document.getElementById('adm-flight-num').value.trim() || 'DP-101';
+        const from = document.getElementById('adm-flight-from').value;
+        const to = document.getElementById('adm-flight-to').value;
+        const date = document.getElementById('adm-flight-date').value;
+        const time = document.getElementById('adm-flight-time').value.trim() || '18:00';
+        const price = document.getElementById('adm-flight-price').value.trim() || 'Бесплатно';
+
+        if (from === to) {
+            alert('Выберите разные аэропорты вылета и прилёта!');
+            return;
+        }
+        if (!date) {
+            alert('Укажите дату вылета!');
+            return;
+        }
+
+        state.flights.unshift({
+            id: 'f_' + Date.now(),
+            num, from, to, date, time, price,
+            registrations: []
+        });
+        saveState();
+        renderAll();
+        document.getElementById('adm-flight-num').value = '';
+        document.getElementById('adm-flight-time').value = '';
+        document.getElementById('adm-flight-price').value = '';
+    }
+
+    function deleteFlight(id) {
+        state.flights = state.flights.filter(f => f.id !== id);
+        saveState();
+        renderAll();
+    }
+
+    function addAirport() {
+        const name = document.getElementById('adm-airport-name').value.trim();
+        const code = document.getElementById('adm-airport-code').value.trim().toUpperCase();
+        const desc = document.getElementById('adm-airport-desc').value.trim();
+
+        if (!name || !code) {
+            alert('Введите название аэропорта и его код!');
+            return;
+        }
+
+        state.airports.push({
+            id: 'ap_' + Date.now(),
+            name, code,
+            desc: desc || `Аэропорт ${name} (${code}) в маршрутной сети «Победа».`
+        });
+        saveState();
+        renderAll();
+        document.getElementById('adm-airport-name').value = '';
+        document.getElementById('adm-airport-code').value = '';
+        document.getElementById('adm-airport-desc').value = '';
+    }
+
+    function deleteAirport(id) {
+        if (state.airports.length <= 1) {
+            alert('Должен остаться хотя бы один аэропорт.');
+            return;
+        }
+        state.airports = state.airports.filter(a => a.id !== id);
+        saveState();
+        renderAll();
+    }
+
+    function readFileAsDataURL(fileInput) {
+        return new Promise((resolve) => {
+            const file = fileInput.files && fileInput.files[0];
+            if (!file) {
+                resolve('');
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = (e) => resolve(e.target.result);
+            reader.onerror = () => resolve('');
+            reader.readAsDataURL(file);
+        });
+    }
+
+    async function addFleetItem() {
+        const model = document.getElementById('adm-fleet-model').value.trim() || 'Boeing 737-800';
+        const reg = document.getElementById('adm-fleet-reg').value.trim() || 'Борт «Победа»';
+        const desc = document.getElementById('adm-fleet-desc').value.trim();
+        const url = document.getElementById('adm-fleet-url').value.trim();
+        const fileData = await readFileAsDataURL(document.getElementById('adm-fleet-file'));
+        const image = fileData || url;
+
+        state.fleet.push({
+            id: 'fl_' + Date.now(),
+            model, reg, desc, image
+        });
+        saveState();
+        renderAll();
+        document.getElementById('adm-fleet-model').value = '';
+        document.getElementById('adm-fleet-reg').value = '';
+        document.getElementById('adm-fleet-desc').value = '';
+        document.getElementById('adm-fleet-url').value = '';
+        document.getElementById('adm-fleet-file').value = '';
+    }
+
+    function deleteFleetItem(id) {
+        state.fleet = state.fleet.filter(f => f.id !== id);
+        saveState();
+        renderAll();
+    }
+
+    async function addNewsItem() {
+        const title = document.getElementById('adm-news-title').value.trim();
+        const type = document.getElementById('adm-news-type').value;
+        const text = document.getElementById('adm-news-text').value.trim();
+        const image = await readFileAsDataURL(document.getElementById('adm-news-file'));
+
+        if (!title || !text) {
+            alert('Введите заголовок и текст новости!');
+            return;
+        }
+
+        const now = new Date().toLocaleDateString('ru-RU');
+        state.news.unshift({
+            id: 'nw_' + Date.now(),
+            title, type, text, image, date: now
+        });
+        saveState();
+        renderAll();
+        document.getElementById('adm-news-title').value = '';
+        document.getElementById('adm-news-text').value = '';
+        document.getElementById('adm-news-file').value = '';
+    }
+
+    function deleteNewsItem(id) {
+        state.news = state.news.filter(n => n.id !== id);
+        saveState();
+        renderAll();
+    }
+
+    function deletePilotApplication(id) {
+        state.pilotApplications = state.pilotApplications.filter(a => a.id !== id);
+        saveState();
+        renderAdminLists();
+    }
+
+    function renderAdminLists() {
+        // Flights + Registrations breakdown
+        const fList = document.getElementById('adm-flights-list');
+        if (state.flights.length === 0) {
+            fList.innerHTML = '<p style="font-size:13px; color:var(--text-muted);">Активных рейсов пока нет.</p>';
+        } else {
+            fList.innerHTML = state.flights.map(f => {
+                const regs = f.registrations || [];
+                const regsHtml = regs.length === 0
+                    ? '<div class="reg-sublist">Зарегистрированных игроков пока нет (0 чел.).</div>'
+                    : `<div class="reg-sublist">
+                        <strong>Зарегистрировано игроков (${regs.length}):</strong>
+                        <ul style="padding-left:18px; margin-top:4px;">
+                            ${regs.map(r => `<li><strong>${escapeHtml(r.robloxNick)}</strong> (билетов: ${r.passengers}) — зарегистрирован: <em>${escapeHtml(r.registeredAt)}</em></li>`).join('')}
+                        </ul>
+                       </div>`;
+
+                return `
+                <div class="admin-list-item">
+                    <div class="admin-item-head">
+                        <span><strong>${escapeHtml(f.num)}</strong>: ${escapeHtml(f.from)} → ${escapeHtml(f.to)} (${escapeHtml(f.date)}, ${escapeHtml(f.time)}) • <strong>Игроков: ${regs.length}</strong></span>
+                        <button class="btn-danger" onclick="deleteFlight('${escapeAttr(f.id)}')">Удалить рейс</button>
+                    </div>
+                    ${regsHtml}
+                </div>
+            `}).join('');
+        }
+
+        // Airports
+        const aList = document.getElementById('adm-airports-list');
+        aList.innerHTML = state.airports.map(a => `
+            <div class="admin-list-item">
+                <div class="admin-item-head">
+                    <span><strong>${escapeHtml(a.name)}</strong> (код: ${escapeHtml(a.code)})</span>
+                    <button class="btn-danger" onclick="deleteAirport('${escapeAttr(a.id)}')">Удалить</button>
+                </div>
+            </div>
+        `).join('');
+
+        // Fleet
+        const flList = document.getElementById('adm-fleet-list');
+        flList.innerHTML = state.fleet.map(fl => `
+            <div class="admin-list-item">
+                <div class="admin-item-head">
+                    <span><strong>${escapeHtml(fl.model)}</strong> — ${escapeHtml(fl.reg)} ${fl.image ? '(с фото)' : '(без фото)'}</span>
+                    <button class="btn-danger" onclick="deleteFleetItem('${escapeAttr(fl.id)}')">Удалить</button>
+                </div>
+            </div>
+        `).join('');
+
+        // News
+        const nList = document.getElementById('adm-news-list');
+        nList.innerHTML = state.news.length === 0
+            ? '<p style="font-size:13px; color:var(--text-muted);">Новостей пока нет.</p>'
+            : state.news.map(n => `
+                <div class="admin-list-item">
+                    <div class="admin-item-head">
+                        <span><strong>${escapeHtml(n.title)}</strong> (${escapeHtml(n.date)})</span>
+                        <button class="btn-danger" onclick="deleteNewsItem('${escapeAttr(n.id)}')">Удалить</button>
+                    </div>
+                </div>
+            `).join('');
+
+        // Pilot applications
+        const pList = document.getElementById('adm-pilots-list');
+        if (state.pilotApplications.length === 0) {
+            pList.innerHTML = '<p style="font-size:13px; color:var(--text-muted);">Заявок от кандидатов пока нет.</p>';
+        } else {
+            pList.innerHTML = state.pilotApplications.map(app => `
+                <div class="app-card-box">
+                    <div class="admin-item-head">
+                        <div>
+                            <strong style="font-size:16px; color:var(--pobeda-dark);">${escapeHtml(app.roblox)}</strong>
+                            <span style="font-size:12px; color:var(--text-muted); margin-left:8px;">Подана: ${escapeHtml(app.submittedAt)}</span>
+                        </div>
+                        <button class="btn-danger" onclick="deletePilotApplication('${escapeAttr(app.id)}')">Удалить заявку</button>
+                    </div>
+                    <div class="app-meta-grid">
+                        <div><strong>TG username:</strong> ${escapeHtml(app.tg)}</div>
+                        <div><strong>Часовой пояс:</strong> ${escapeHtml(app.tz)}</div>
+                        <div><strong>Желаемая должность:</strong> ${escapeHtml(app.role)}</div>
+                    </div>
+                    <div style="font-size:13px; color:var(--text-main); display:grid; gap:6px;">
+                        <div><strong>Опыт в других авиакомпаниях:</strong> ${escapeHtml(app.exp)}</div>
+                        <div><strong>Когда обычно свободен:</strong> ${escapeHtml(app.free)}</div>
+                        <div><strong>Почему хочет вступить в «Победу»:</strong> ${escapeHtml(app.why)}</div>
+                        <div><strong>Чем полезен команде:</strong> ${escapeHtml(app.useful)}</div>
+                        ${app.extra ? `<div><strong>Дополнительно / вопросы:</strong> ${escapeHtml(app.extra)}</div>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+    }
+
+    function openModal(title, text) {
+        document.getElementById('modal-title').textContent = title;
+        document.getElementById('modal-text').textContent = text;
+        document.getElementById('info-modal').style.display = 'flex';
+    }
+
+    function closeModal(id) {
+        document.getElementById(id).style.display = 'none';
+    }
+
+    function escapeHtml(str) {
+        return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    function escapeAttr(str) {
+        return escapeHtml(str).replace(/'/g, '&#39;');
+    }
+
+    renderAll();
+</script>
+
+</body>
+</html>
